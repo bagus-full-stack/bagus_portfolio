@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase.service'
 import { WifiOff, Link2Off } from 'lucide-react'
+import { useTranslation } from '../hooks/useTranslation'
 
 import { CV_CONFIG, CVType } from '../config/cv.config'
 
@@ -10,6 +11,7 @@ type State = 'loading' | 'offline' | 'not_found' | 'error'
 const ShortUrlRedirect = () => {
   const { slug } = useParams<{ slug: string }>()
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [state, setState] = useState<State>('loading')
 
   useEffect(() => {
@@ -96,7 +98,7 @@ const ShortUrlRedirect = () => {
           rounded-full animate-spin" />
         <p className="text-[#8B94A3]
           font-[JetBrains_Mono] text-sm">
-          Redirection en cours...
+          {t('short_url.redirecting')}
         </p>
       </div>
     )
@@ -118,12 +120,11 @@ const ShortUrlRedirect = () => {
           <p className="text-[#EDEFF2]
             font-[Space_Grotesk] text-xl
             font-semibold">
-            Vous êtes hors ligne
+            {t('short_url.offline_title')}
           </p>
           <p className="text-[#8B94A3]
             font-[Inter] text-sm max-w-[260px]">
-            Ce lien court nécessite une connexion
-            internet pour fonctionner.
+            {t('short_url.offline_desc')}
           </p>
         </div>
         <div className="flex flex-col
@@ -135,7 +136,7 @@ const ShortUrlRedirect = () => {
               rounded-lg font-[Inter] text-sm
               hover:opacity-90 transition-opacity"
           >
-            Réessayer
+            {t('short_url.retry')}
           </button>
           <a href="/"
             className="px-5 py-2.5
@@ -145,7 +146,7 @@ const ShortUrlRedirect = () => {
               hover:text-[#EDEFF2]
               hover:border-[#8B94A3]
               transition-colors text-center">
-            Retour à l'accueil
+            {t('not_found.cta')}
           </a>
         </div>
         <p className="font-[JetBrains_Mono]
@@ -171,12 +172,11 @@ const ShortUrlRedirect = () => {
         <p className="text-[#EDEFF2]
           font-[Space_Grotesk] text-xl
           font-semibold">
-          Lien introuvable
+          {t('short_url.not_found_title')}
         </p>
         <p className="text-[#8B94A3]
           font-[Inter] text-sm max-w-[260px]">
-          Ce lien court n'existe pas
-          ou a été désactivé.
+          {t('short_url.not_found_desc')}
         </p>
         <p className="text-[#8B94A3]/60
           font-[JetBrains_Mono] text-xs">
@@ -188,7 +188,7 @@ const ShortUrlRedirect = () => {
           text-white rounded-lg font-[Inter]
           text-sm hover:opacity-90
           transition-opacity">
-        Retour à l'accueil
+        {t('not_found.cta')}
       </a>
     </div>
   )

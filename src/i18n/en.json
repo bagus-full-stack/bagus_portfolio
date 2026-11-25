@@ -11,6 +11,7 @@
   "hero": {
     "badge": "AVAILABLE FOR FULL-TIME",
     "subtitle": "Full Stack & AI Engineer",
+    "bio": "I design resilient architectures and intelligent systems, combining algorithmic precision with a flawless UX. Expert in Cloud ecosystems and LLM deployments.",
     "cta": {
       "projects": "View my projects",
       "download": "Download CV"
@@ -24,7 +25,11 @@
     "location": "Île-de-France, France",
     "available": "Available immediately",
     "loading": "Loading profile...",
-    "error": "Unable to load profile."
+    "error": "Unable to load profile.",
+    "years": "years of experience",
+    "deployed": "deployed projects",
+    "load_error": "Unable to load profile information right now.",
+    "toast_error": "Error loading profile"
   },
   "experiences": {
     "title": "Experience",
@@ -61,7 +66,12 @@
       "beta": "Beta",
       "archived": "Archived",
       "conception": "In design"
-    }
+    },
+    "in_progress": "In development",
+    "prev_page": "Previous page",
+    "cover_alt": "{{title}} — project by Assami Baga",
+    "pagination": "Projects pagination",
+    "next_page": "Next page"
   },
   "project_detail": {
     "back": "← Back to projects",
@@ -114,7 +124,12 @@
     "error": "Unable to load certifications."
   },
   "testimonials": {
-    "title": "They worked with me"
+    "title": "They worked with me",
+    "group": "Go to testimonial group {{n}}",
+    "prev": "Previous testimonial",
+    "next": "Next testimonial",
+    "full": "Full testimonial",
+    "linkedin": "LinkedIn profile"
   },
   "contact": {
     "title": "Start a collaboration",
@@ -135,7 +150,8 @@
         "subject": "Full-time opportunity",
         "message": "Hello Assami, ..."
       }
-    }
+    },
+    "networks": "Social"
   },
   "booking": {
     "title": "Book a call",
@@ -156,7 +172,23 @@
       "email": "A confirmation email has been sent to",
       "join": "Join the Meet",
       "ics": "Download .ics invitation",
-      "close": "Close"
+      "close": "Close",
+      "invited": "An invitation with the Meet link was sent to {{email}}",
+      "reserved": "Slot booked. I will get back to you at {{email}} to confirm."
+    },
+    "pick_date": "Pick a date",
+    "pick_time": "Pick a time",
+    "no_slots_date": "No slots available on this date.",
+    "your_info": "Your details",
+    "at": "at",
+    "duration": "30 minutes",
+    "slots_error": "Error while fetching time slots",
+    "submit_error": "Error while booking",
+    "placeholder": {
+      "name": "Full name *",
+      "email": "Email *",
+      "subject": "Call subject (optional)",
+      "notes": "Notes (optional)"
     }
   },
   "chatbot": {
@@ -177,7 +209,8 @@
     "bubble": "Ask me a question",
     "close": "Close",
     "error": "I'm experiencing a technical issue. Please contact Assami directly via the contact form.",
-    "send": "Send"
+    "send": "Send",
+    "too_long": "Your message is too long. Please keep it under 500 characters."
   },
   "search": {
     "placeholder": "Search a project, a skill...",
@@ -189,7 +222,8 @@
       "skills": "Skills",
       "experiences": "Experience",
       "certifications": "Certifications"
-    }
+    },
+    "open_title": "Search (Cmd+K)"
   },
   "presentation": {
     "badge": "PRESENTATION MODE",
@@ -224,12 +258,17 @@
   },
   "not_found": {
     "message": "This page doesn't exist yet.",
-    "cta": "Back to home"
+    "cta": "Back to home",
+    "title": "Page not found | Assami Baga",
+    "meta_desc": "This page does not exist."
   },
   "errors": {
     "network": "Connection issue. Check your network.",
     "generic": "An error occurred.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "boundary_title": "An unexpected error occurred",
+    "boundary_message": "We apologize for the inconvenience. Please refresh the page or try again later.",
+    "refresh": "Refresh the page"
   },
   "tech_news": {
     "title": "Tech News",
@@ -246,5 +285,83 @@
     "home_desc": "Portfolio of Assami Baga, a Full Stack & AI engineer based in Île-de-France. React, FastAPI and PyTorch expert. Creator of AI Health Chef. Open to full-time roles.",
     "news_desc": "The latest curated tech news.",
     "home": "Home"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading...",
+    "copied": "Link copied!",
+    "copy_link": "Copy link",
+    "dismiss": "Dismiss"
+  },
+  "password": {
+    "weak": "Weak",
+    "medium": "Fair",
+    "strong": "Strong",
+    "very_strong": "Very strong",
+    "very_weak": "Very weak"
+  },
+  "share": {
+    "copy": "Copy link",
+    "linkedin": "Share on LinkedIn"
+  },
+  "short_url": {
+    "redirecting": "Redirecting...",
+    "offline_title": "You are offline",
+    "offline_desc": "This short link needs an internet connection to work.",
+    "retry": "Try again",
+    "not_found_title": "Link not found",
+    "not_found_desc": "This short link does not exist or has been disabled."
+  },
+  "simpsons": {
+    "meta_desc": "Full Stack AI image generation app in the Simpsons style. FastAPI, PyTorch, Stable Diffusion, LoRA, ControlNet, Next.js 14.",
+    "tagline": "Image generation in the Simpsons style using generative artificial intelligence.",
+    "completed": "COMPLETED",
+    "view_github": "View on GitHub",
+    "read_docs": "Read the docs",
+    "view_demo": "View the demo",
+    "modes_title": "4 generation modes",
+    "modes_sub": "From text to image, from photo to yellow character.",
+    "m1_title": "Text → Image",
+    "m1_desc": "Generate a Simpsons character from a simple text description. Built-in suggestions to get started fast.",
+    "m2_title": "Image → Image",
+    "m2_desc": "Turn your photos or webcam selfies into yellow characters while keeping the facial features.",
+    "m3_title": "Structure (ControlNet Canny)",
+    "m3_desc": "Capture the outlines of a pose or an object to force the AI to respect the exact composition.",
+    "m4_title": "Editing (Inpainting)",
+    "m4_desc": "Magic Eraser: redraw a specific area without touching the rest. Adjustable brush with a Canvas editor.",
+    "arch_title": "System architecture",
+    "turbo": "Turbo mode (LCM-LoRA)",
+    "gen_modes": "Generation modes",
+    "sd_base": "Stable Diffusion base",
+    "gpu_accel": "GPU acceleration",
+    "stack_title": "Tech stack by layer",
+    "ai_models": "AI & Models",
+    "image_processing": "Image processing",
+    "issues_title": "Known issues & solutions",
+    "issues_sub": "Documentation of errors encountered during development.",
+    "col_error": "Error",
+    "col_cause": "Cause",
+    "col_solution": "Solution",
+    "col_status": "Status",
+    "i1_cause": "PyTorch without GPU support",
+    "i1_fix": "Reinstall with --index-url cu121",
+    "i2_cause": "Version conflict",
+    "i3_error": "Black image (Turbo mode)",
+    "i3_cause": "Guidance Scale too high",
+    "i3_fix": "Automatically switches to 1.5 in LCM",
+    "i4_cause": "Insufficient GPU (<4GB VRAM)",
+    "i4_fix": "Close heavy apps, restart",
+    "resolved": "Resolved",
+    "known": "Known",
+    "req_system": "System",
+    "req_system_1": "Windows (recommended) or Linux",
+    "req_system_2": "Python 3.10 required",
+    "req_gpu_1": "NVIDIA recommended",
+    "req_gpu_2": "Minimum 4GB VRAM",
+    "req_gpu_3": "Up-to-date CUDA drivers",
+    "req_software": "Software",
+    "cta_title": "View the source code",
+    "cta_desc": "Fully documented stack, ready to be cloned and run locally.",
+    "download_readme": "Download the README"
   }
 }

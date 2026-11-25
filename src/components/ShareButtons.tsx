@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Copy, Linkedin, Check } from 'lucide-react';
 import CVDropdown from './CVDropdown';
+import { useTranslation } from '../hooks/useTranslation';
 
 export function ShareButtons() {
   const [copied, setCopied] = useState(false);
+  const { t } = useTranslation();
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -25,12 +27,12 @@ export function ShareButtons() {
         {copied ? (
           <>
             <Check size={16} className="mr-2 text-accent-cyan" />
-            Lien copié !
+            {t('common.copied')}
           </>
         ) : (
           <>
             <Copy size={16} className="mr-2 text-text-muted" />
-            Copier le lien
+            {t('common.copy_link')}
           </>
         )}
       </button>
@@ -40,7 +42,7 @@ export function ShareButtons() {
         className="flex items-center px-4 py-2 text-sm font-medium rounded-lg border border-white/10 hover:border-white/20 hover:bg-white/5 text-text-primary transition-colors"
       >
         <Linkedin size={16} className="mr-2 text-[#0A66C2]" />
-        Partager sur LinkedIn
+        {t('share.linkedin')}
       </button>
 
       <CVDropdown dropUp />

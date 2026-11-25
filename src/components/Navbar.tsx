@@ -73,7 +73,7 @@ export function Navbar() {
             <button 
               onClick={() => setIsSearchOpen(true)}
               className="flex items-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-              title="Rechercher (Cmd+K)"
+              title={t('search.open_title')}
             >
               <Search size={20} />
             </button>

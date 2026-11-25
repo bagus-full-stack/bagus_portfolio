@@ -129,7 +129,7 @@ export function ProjectsSection() {
               >
                 <div className="aspect-video bg-bg-primary relative flex items-center justify-center overflow-hidden">
                   {project.cover_image ? (
-                    <img src={project.cover_image} alt={`${project.title} — projet de Assami Baga`} className="w-full h-full object-cover" loading="lazy" width={400} height={225} />
+                    <img src={project.cover_image} alt={translate('projects.cover_alt', { title: project.title })} className="w-full h-full object-cover" loading="lazy" width={400} height={225} />
                   ) : (
                     <Code2 className="w-12 h-12 text-text-muted/30" />
                   )}
@@ -160,7 +160,7 @@ export function ProjectsSection() {
                   <div className="flex items-center justify-between pt-4 border-t border-white/5 mt-auto">
                     {project.status === 'conception' ? (
                       <span className="text-sm font-inter text-text-muted italic">
-                        En cours de développement
+                        {translate('projects.in_progress')}
                       </span>
                     ) : (
                       <Link
@@ -196,11 +196,11 @@ export function ProjectsSection() {
             ))}
           </div>
           {pageCount > 1 && (
-            <nav className="flex items-center justify-center gap-2 mt-12" aria-label="Pagination des projets">
+            <nav className="flex items-center justify-center gap-2 mt-12" aria-label={translate('projects.pagination')}>
               <button
                 onClick={() => goToPage(currentPage - 1)}
                 disabled={currentPage === 1}
-                aria-label="Page précédente"
+                aria-label={translate('projects.prev_page')}
                 className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-text-primary hover:text-accent-ocre hover:border-accent-ocre transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-text-primary"
               >
                 <ChevronLeft size={20} />
@@ -223,7 +223,7 @@ export function ProjectsSection() {
               <button
                 onClick={() => goToPage(currentPage + 1)}
                 disabled={currentPage === pageCount}
-                aria-label="Page suivante"
+                aria-label={translate('projects.next_page')}
                 className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-text-primary hover:text-accent-ocre hover:border-accent-ocre transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-text-primary"
               >
                 <ChevronRight size={20} />

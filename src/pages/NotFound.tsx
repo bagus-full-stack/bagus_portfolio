@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
+import { useTranslation } from '../hooks/useTranslation';
 
 export function NotFoundPage() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-text-primary flex flex-col font-inter selection:bg-accent-cyan/30 overflow-hidden relative">
       <SEOHead meta={{
-        title: "Page introuvable | Assami Baga",
-        description: "Cette page n'existe pas.",
+        title: t('not_found.title'),
+        description: t('not_found.meta_desc'),
         url: "https://assamibaga.com/404"
       }} />
       <meta name="robots" content="noindex, nofollow" />
@@ -40,13 +42,13 @@ export function NotFoundPage() {
           404
         </h1>
         <p className="font-inter text-xl text-text-muted mb-10 max-w-md font-space">
-          Cette page n'existe pas encore.
+          {t('not_found.message')}
         </p>
         <Link 
           to="/"
           className="px-8 py-3.5 rounded-sm bg-accent-ocre text-[var(--bg-primary)] font-space font-semibold transition-opacity hover:opacity-90"
         >
-          Retour à l'accueil
+          {t('not_found.cta')}
         </Link>
       </main>
     </div>

@@ -59,7 +59,7 @@ const PWAInstallBanner = () => {
           <p className="text-[var(--text-primary)] font-[Inter] text-sm font-medium">{t('pwa.install_title')}</p>
           <p className="text-[var(--text-muted)] font-[Inter] text-xs mt-0.5">{t('pwa.install_desc')}</p>
         </div>
-        <button onClick={handleDismiss} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors shrink-0" aria-label="Fermer">
+        <button onClick={handleDismiss} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors shrink-0" aria-label={t('common.close')}>
           <X size={14} />
         </button>
       </div>

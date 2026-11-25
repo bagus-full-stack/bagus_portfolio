@@ -1,10 +1,13 @@
 import React from 'react';
+import { useTranslation } from '../hooks/useTranslation';
 
 interface PasswordStrengthProps {
   password?: string;
 }
 
 export function PasswordStrength({ password = '' }: PasswordStrengthProps) {
+  const { t } = useTranslation();
+
   if (password.length === 0) return null;
 
   const getStrength = (pwd: string) => {
@@ -18,10 +21,10 @@ export function PasswordStrength({ password = '' }: PasswordStrengthProps) {
 
   const score = getStrength(password);
   const colors = ['#EF4444', '#F97316', '#EAB308', '#2DD4BF'];
-  const labels = ['Faible', 'Moyen', 'Fort', 'Très fort'];
+  const labels = ['weak', 'medium', 'strong', 'very_strong'].map(k => t('password.' + k));
 
   const activeColor = score > 0 ? colors[score - 1] : '#9BA4B5';
-  const activeLabel = score > 0 ? labels[score - 1] : 'Très faible';
+  const activeLabel = score > 0 ? labels[score - 1] : t('password.very_weak');
 
   return (
     <div className="mt-2 space-y-1.5">

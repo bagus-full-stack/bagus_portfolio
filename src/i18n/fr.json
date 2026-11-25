@@ -11,6 +11,7 @@
   "hero": {
     "badge": "DISPONIBLE POUR UN CDI",
     "subtitle": "Full Stack & AI Engineer",
+    "bio": "Je conçois des architectures résilientes et des systèmes intelligents, fusionnant la précision algorithmique avec une UX irréprochable. Expert en écosystèmes Cloud et déploiements LLM.",
     "cta": {
       "projects": "Voir mes projets",
       "download": "Télécharger le CV"
@@ -24,7 +25,11 @@
     "location": "Île-de-France, France",
     "available": "Disponible immédiatement",
     "loading": "Chargement du profil...",
-    "error": "Impossible de charger le profil."
+    "error": "Impossible de charger le profil.",
+    "years": "ans d'expérience",
+    "deployed": "projets déployés",
+    "load_error": "Impossible de charger les informations de profil pour le moment.",
+    "toast_error": "Erreur lors du chargement du profil"
   },
   "experiences": {
     "title": "Parcours",
@@ -61,7 +66,12 @@
       "beta": "Bêta",
       "archived": "Archivé",
       "conception": "En conception"
-    }
+    },
+    "in_progress": "En cours de développement",
+    "prev_page": "Page précédente",
+    "cover_alt": "{{title}} — projet de Assami Baga",
+    "pagination": "Pagination des projets",
+    "next_page": "Page suivante"
   },
   "project_detail": {
     "back": "← Retour aux projets",
@@ -114,7 +124,12 @@
     "error": "Impossible de charger les certifications."
   },
   "testimonials": {
-    "title": "Ils ont travaillé avec moi"
+    "title": "Ils ont travaillé avec moi",
+    "group": "Aller au groupe de témoignages {{n}}",
+    "prev": "Témoignage précédent",
+    "next": "Témoignage suivant",
+    "full": "Témoignage complet",
+    "linkedin": "Profil LinkedIn"
   },
   "contact": {
     "title": "Initier une collaboration",
@@ -135,7 +150,8 @@
         "subject": "Opportunité CDI",
         "message": "Bonjour Assami, ..."
       }
-    }
+    },
+    "networks": "Réseaux"
   },
   "booking": {
     "title": "Réserver un appel",
@@ -156,7 +172,23 @@
       "email": "Un email de confirmation a été envoyé à",
       "join": "Rejoindre le Meet",
       "ics": "Télécharger l'invitation .ics",
-      "close": "Fermer"
+      "close": "Fermer",
+      "invited": "Une invitation avec le lien Meet a été envoyée à {{email}}",
+      "reserved": "Créneau réservé. Je reviens vers vous à {{email}} pour confirmer."
+    },
+    "pick_date": "Choisissez une date",
+    "pick_time": "Choisissez une heure",
+    "no_slots_date": "Aucun créneau disponible à cette date.",
+    "your_info": "Vos informations",
+    "at": "à",
+    "duration": "30 minutes",
+    "slots_error": "Erreur lors de la récupération des créneaux",
+    "submit_error": "Erreur lors de la réservation",
+    "placeholder": {
+      "name": "Prénom & Nom *",
+      "email": "Email *",
+      "subject": "Sujet de l'appel (optionnel)",
+      "notes": "Notes (optionnel)"
     }
   },
   "chatbot": {
@@ -177,7 +209,8 @@
     "bubble": "Posez-moi une question",
     "close": "Fermer",
     "error": "Je rencontre un problème technique. Contactez Assami directement via le formulaire.",
-    "send": "Envoyer"
+    "send": "Envoyer",
+    "too_long": "Votre message est trop long. Veuillez le limiter à 500 caractères."
   },
   "search": {
     "placeholder": "Rechercher un projet, une compétence...",
@@ -189,7 +222,8 @@
       "skills": "Compétences",
       "experiences": "Expériences",
       "certifications": "Certifications"
-    }
+    },
+    "open_title": "Rechercher (Cmd+K)"
   },
   "presentation": {
     "badge": "MODE PRÉSENTATION",
@@ -224,12 +258,17 @@
   },
   "not_found": {
     "message": "Cette page n'existe pas encore.",
-    "cta": "Retour à l'accueil"
+    "cta": "Retour à l'accueil",
+    "title": "Page introuvable | Assami Baga",
+    "meta_desc": "Cette page n'existe pas."
   },
   "errors": {
     "network": "Problème de connexion. Vérifiez votre réseau.",
     "generic": "Une erreur est survenue.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "boundary_title": "Une erreur inattendue est survenue",
+    "boundary_message": "Nous sommes désolés pour ce désagrément. Veuillez rafraîchir la page ou réessayer plus tard.",
+    "refresh": "Rafraîchir la page"
   },
   "tech_news": {
     "title": "Actualités Tech",
@@ -246,5 +285,83 @@
     "home_desc": "Portfolio d'Assami Baga, ingénieur Full Stack & IA basé en Île-de-France. Expert React, FastAPI, PyTorch. Créateur d'AI Health Chef. Disponible pour CDI.",
     "news_desc": "Retrouvez les dernières actualités Tech selectionnées.",
     "home": "Accueil"
+  },
+  "common": {
+    "close": "Fermer",
+    "loading": "Chargement...",
+    "copied": "Lien copié !",
+    "copy_link": "Copier le lien",
+    "dismiss": "Ignorer"
+  },
+  "password": {
+    "weak": "Faible",
+    "medium": "Moyen",
+    "strong": "Fort",
+    "very_strong": "Très fort",
+    "very_weak": "Très faible"
+  },
+  "share": {
+    "copy": "Copier le lien",
+    "linkedin": "Partager sur LinkedIn"
+  },
+  "short_url": {
+    "redirecting": "Redirection en cours...",
+    "offline_title": "Vous êtes hors ligne",
+    "offline_desc": "Ce lien court nécessite une connexion internet pour fonctionner.",
+    "retry": "Réessayer",
+    "not_found_title": "Lien introuvable",
+    "not_found_desc": "Ce lien court n'existe pas ou a été désactivé."
+  },
+  "simpsons": {
+    "meta_desc": "Application Full Stack de génération d'images Simpsons par IA. FastAPI, PyTorch, Stable Diffusion, LoRA, ControlNet, Next.js 14.",
+    "tagline": "Génération d'images dans le style des Simpsons par intelligence artificielle générative.",
+    "completed": "COMPLÉTÉ",
+    "view_github": "Voir sur GitHub",
+    "read_docs": "Lire la doc",
+    "view_demo": "Voir la démo",
+    "modes_title": "4 modes de génération",
+    "modes_sub": "Du texte à l'image, de la photo au personnage jaune.",
+    "m1_title": "Texte → Image",
+    "m1_desc": "Générez un personnage Simpsons depuis une simple description textuelle. Suggestions intégrées pour démarrer vite.",
+    "m2_title": "Image → Image",
+    "m2_desc": "Transformez vos photos ou selfies webcam en personnages jaunes tout en conservant les traits du visage.",
+    "m3_title": "Structure (ControlNet Canny)",
+    "m3_desc": "Capturez les contours d'une pose ou d'un objet pour forcer l'IA à respecter la composition exacte.",
+    "m4_title": "Édition (Inpainting)",
+    "m4_desc": "Gomme Magique : redessinez une zone spécifique sans toucher au reste. Pinceau ajustable avec éditeur Canvas.",
+    "arch_title": "Architecture système",
+    "turbo": "Mode Turbo (LCM-LoRA)",
+    "gen_modes": "Modes de génération",
+    "sd_base": "Stable Diffusion base",
+    "gpu_accel": "Accélération GPU",
+    "stack_title": "Stack technique par couche",
+    "ai_models": "IA & Modèles",
+    "image_processing": "Traitement image",
+    "issues_title": "Problèmes connus & solutions",
+    "issues_sub": "Documentation des erreurs rencontrées en développement.",
+    "col_error": "Erreur",
+    "col_cause": "Cause",
+    "col_solution": "Solution",
+    "col_status": "Statut",
+    "i1_cause": "PyTorch sans support GPU",
+    "i1_fix": "Réinstaller avec --index-url cu121",
+    "i2_cause": "Conflit de version",
+    "i3_error": "Image noire (Mode Turbo)",
+    "i3_cause": "Guidance Scale trop élevé",
+    "i3_fix": "Passage automatique à 1.5 en LCM",
+    "i4_cause": "GPU insuffisant (<4Go VRAM)",
+    "i4_fix": "Fermer les apps gourmandes, restart",
+    "resolved": "Résolu",
+    "known": "Connu",
+    "req_system": "Système",
+    "req_system_1": "Windows (recommandé) ou Linux",
+    "req_system_2": "Python 3.10 impératif",
+    "req_gpu_1": "NVIDIA recommandé",
+    "req_gpu_2": "Minimum 4Go VRAM",
+    "req_gpu_3": "Pilotes CUDA à jour",
+    "req_software": "Logiciels",
+    "cta_title": "Voir le code source",
+    "cta_desc": "Stack complète documentée, prête à être clonée et lancée localement.",
+    "download_readme": "Télécharger le README"
   }
 }

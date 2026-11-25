@@ -19,7 +19,7 @@ export function Footer() {
           }}
           className="font-mono text-[10px] text-text-muted opacity-40 hover:opacity-100 transition-opacity"
         >
-          Alt+P — Mode présentation
+          {t('presentation.trigger')}
         </button>
 
         <div className="flex items-center space-x-6">

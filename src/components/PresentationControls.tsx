@@ -1,8 +1,10 @@
+import { useTranslation } from '../hooks/useTranslation';
 import { usePresentationMode } from '../hooks/usePresentationMode';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 
 export function PresentationControls() {
   const { isActive, currentIndex, total, deactivate } = usePresentationMode();
+  const { t } = useTranslation();
 
   if (!isActive) return null;
 
@@ -11,7 +13,7 @@ export function PresentationControls() {
       {/* Badge haut gauche */}
       <div className="absolute top-6 left-6 pointer-events-auto">
         <div className="px-3 py-1.5 bg-[var(--bg-card)] border border-[#E08A3E] rounded text-accent-ocre font-mono text-xs font-bold tracking-wider shadow-lg">
-          MODE PRÉSENTATION
+          {t('presentation.badge')}
         </div>
       </div>
 

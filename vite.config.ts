@@ -94,12 +94,8 @@ export default defineConfig(() => {
         },
 
         workbox: {
-          navigateFallback: '/offline.html',
-          navigateFallbackDenylist: [
-            /^\/s\//,
-            /^\/admin/,
-            /^\/api\//
-          ],
+          // navigateFallback would serve offline.html for client routes (/news) even online; see the navigate rule below
+          navigateFallback: undefined,
           globPatterns: [
             '**/*.{js,css,html,ico,png,svg,woff2}'
           ],
@@ -111,6 +107,19 @@ export default defineConfig(() => {
             {
               urlPattern: ({ url }) => url.pathname.startsWith('/admin'),
               handler: 'NetworkOnly'
+            },
+            {
+              // Pages: network first, then cache, offline.html only when both fail
+              urlPattern: ({ request }) => request.mode === 'navigate',
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'navigations',
+                networkTimeoutSeconds: 3,
+                plugins: [{
+                  handlerDidError: async () =>
+                    caches.match('/offline.html', { ignoreSearch: true })
+                }]
+              }
             },
             {
               urlPattern: /^https:\/\/assami\.dev\//,

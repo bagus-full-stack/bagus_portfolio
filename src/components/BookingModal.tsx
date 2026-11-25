@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, Loader2, Calendar as CalendarIcon, Video } from 'lucide-react';
 import { TimeSlot, getAvailableSlots, createMeeting, downloadICS } from '../services/meet.service';
 import { toast } from 'sonner';
+import { useTranslation } from '../hooks/useTranslation';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -9,6 +10,8 @@ interface BookingModalProps {
 }
 
 export function BookingModal({ isOpen, onClose }: BookingModalProps) {
+  const { t, lang } = useTranslation();
+  const locale = lang === 'en' ? 'en-GB' : 'fr-FR';
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [availableSlots, setAvailableSlots] = useState<TimeSlot[]>([]);
@@ -49,7 +52,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
           const slots = await getAvailableSlots(formattedDate);
           setAvailableSlots(slots);
         } catch (error) {
-          toast.error('Erreur lors de la récupération des créneaux');
+          toast.error(t('booking.slots_error'));
         } finally {
           setLoadingSlots(false);
         }
@@ -97,7 +100,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
       setStep(4);
     } catch (err) {
       setStatus('error');
-      toast.error('Erreur lors de la réservation');
+      toast.error(t('booking.submit_error'));
     }
   };
 
@@ -112,8 +115,8 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
         {/* Header */}
         <div className="flex justify-between items-start mb-6">
           <div>
-            <h2 className="font-space text-2xl font-bold text-white mb-1">Réserver un appel</h2>
-            <p className="font-inter text-[var(--text-muted)] text-sm">30 minutes — Visio ou téléphone</p>
+            <h2 className="font-space text-2xl font-bold text-white mb-1">{t('booking.title')}</h2>
+            <p className="font-inter text-[var(--text-muted)] text-sm">{t('booking.subtitle')}</p>
           </div>
           <button onClick={onClose} className="text-[var(--text-muted)] hover:text-white transition-colors">
             <X size={20} />
@@ -145,7 +148,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
         {step === 1 && (
           <div className="space-y-4">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-inter font-medium text-white">Choisissez une date</h3>
+              <h3 className="font-inter font-medium text-white">{t('booking.pick_date')}</h3>
               <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-primary)] px-2 py-1 rounded">Europe/Paris</span>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -153,7 +156,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 const day = date.getDay();
                 const isWeekend = day === 0 || day === 6;
                 const isSelected = selectedDate?.toDateString() === date.toDateString();
-                const formattedDate = date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+                const formattedDate = date.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' });
                 
                 return (
                   <button
@@ -179,7 +182,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 onClick={() => setStep(2)}
                 className="px-6 py-2 bg-[#E08A3E] hover:bg-[#C97A35] disabled:opacity-50 disabled:hover:bg-[#E08A3E] text-white font-medium rounded-lg transition-colors"
               >
-                Suivant →
+                {t('booking.next')}
               </button>
             </div>
           </div>
@@ -189,7 +192,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
         {step === 2 && (
           <div className="space-y-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-inter font-medium text-white">Choisissez une heure</h3>
+              <h3 className="font-inter font-medium text-white">{t('booking.pick_time')}</h3>
               <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-primary)] px-2 py-1 rounded">Europe/Paris</span>
             </div>
             
@@ -200,7 +203,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 ))}
               </div>
             ) : availableSlots.length === 0 ? (
-              <p className="text-center py-8 text-[var(--text-muted)]">Aucun créneau disponible à cette date.</p>
+              <p className="text-center py-8 text-[var(--text-muted)]">{t('booking.no_slots_date')}</p>
             ) : (
               <div className="grid grid-cols-3 gap-3 max-h-[300px] overflow-y-auto pr-2">
                 {availableSlots.map((slot, idx) => {
@@ -227,14 +230,14 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 onClick={() => setStep(1)}
                 className="px-4 py-2 text-[var(--text-muted)] hover:text-white transition-colors"
               >
-                ← Retour
+                {t('booking.back')}
               </button>
               <button
                 disabled={!selectedSlot}
                 onClick={() => setStep(3)}
                 className="px-6 py-2 bg-[#E08A3E] hover:bg-[#C97A35] disabled:opacity-50 disabled:hover:bg-[#E08A3E] text-white font-medium rounded-lg transition-colors"
               >
-                Suivant →
+                {t('booking.next')}
               </button>
             </div>
           </div>
@@ -243,17 +246,17 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
         {/* Step 3: Form */}
         {step === 3 && (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <h3 className="font-inter font-medium text-white mb-2">Vos informations</h3>
+            <h3 className="font-inter font-medium text-white mb-2">{t('booking.your_info')}</h3>
 
             <div className="bg-[var(--bg-primary)] rounded-lg p-3 mb-4 font-mono text-sm text-white">
-              {selectedDate?.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' }).replace(/^\w/, c => c.toUpperCase())} à {selectedSlot?.label} — 30 minutes
+              {selectedDate?.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'long' }).replace(/^\w/, c => c.toUpperCase())} {t('booking.at')} {selectedSlot?.label} — {t('booking.duration')}
             </div>
 
             <div className="space-y-3">
               <div>
                 <input
                   type="text"
-                  placeholder="Prénom & Nom *"
+                  placeholder={t('booking.placeholder.name')}
                   required
                   value={formData.name}
                   onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -263,7 +266,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
               <div>
                 <input
                   type="email"
-                  placeholder="Email *"
+                  placeholder={t('booking.placeholder.email')}
                   required
                   value={formData.email}
                   onChange={e => setFormData({ ...formData, email: e.target.value })}
@@ -273,7 +276,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
               <div>
                 <input
                   type="text"
-                  placeholder="Sujet de l'appel (optionnel)"
+                  placeholder={t('booking.placeholder.subject')}
                   value={formData.subject}
                   onChange={e => setFormData({ ...formData, subject: e.target.value })}
                   className="w-full bg-[var(--bg-primary)] border border-[var(--border-subtle)]/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#E08A3E] transition-colors"
@@ -281,7 +284,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
               </div>
               <div>
                 <textarea
-                  placeholder="Notes (optionnel)"
+                  placeholder={t('booking.placeholder.notes')}
                   rows={3}
                   value={formData.notes}
                   onChange={e => setFormData({ ...formData, notes: e.target.value })}
@@ -296,14 +299,14 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 onClick={() => setStep(2)}
                 className="px-4 py-2 text-[var(--text-muted)] hover:text-white transition-colors"
               >
-                ← Retour
+                {t('booking.back')}
               </button>
               <button
                 type="submit"
                 disabled={status === 'submitting'}
                 className="flex-1 py-3 bg-[#E08A3E] hover:bg-[#C97A35] text-white font-medium rounded-lg transition-colors flex items-center justify-center disabled:opacity-70"
               >
-                {status === 'submitting' ? <Loader2 className="animate-spin" size={20} /> : 'Confirmer la réservation'}
+                {status === 'submitting' ? <Loader2 className="animate-spin" size={20} /> : t('booking.confirm_btn')}
               </button>
             </div>
           </form>
@@ -317,11 +320,11 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
             </div>
             
             <div>
-              <h3 className="font-space text-2xl font-bold text-white mb-2">Votre appel est confirmé !</h3>
+              <h3 className="font-space text-2xl font-bold text-white mb-2">{t('booking.success.title')}</h3>
               <p className="font-inter text-[var(--text-muted)] text-sm">
                 {confirmationData?.invited
-                  ? `Une invitation avec le lien Meet a été envoyée à ${formData.email}`
-                  : `Créneau réservé. Je reviens vers vous à ${formData.email} pour confirmer.`}
+                  ? t('booking.success.invited', { email: formData.email })
+                  : t('booking.success.reserved', { email: formData.email })}
               </p>
             </div>
 
@@ -329,15 +332,15 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
               <div className="flex items-center text-[var(--text-muted)]">
                 <CalendarIcon size={16} className="mr-3" />
                 <span className="text-white">
-                  {selectedDate?.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} 
-                  {' à '}{selectedSlot?.label}
+                  {selectedDate?.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })} 
+                  {` ${t('booking.at')} `}{selectedSlot?.label}
                 </span>
               </div>
               {confirmationData?.meetLink && (
                 <div className="flex items-center text-[var(--text-muted)] pt-3 border-t border-[var(--border-subtle)]/20">
                   <Video size={16} className="mr-3" />
                   <a href={confirmationData.meetLink} target="_blank" rel="noreferrer" className="text-[#2DD4BF] hover:underline break-all truncate block">
-                    Rejoindre le Meet : {confirmationData.meetLink.replace('https://', '')}
+                    {t('booking.success.join')} : {confirmationData.meetLink.replace('https://', '')}
                   </a>
                 </div>
               )}
@@ -349,14 +352,14 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   onClick={() => downloadICS(confirmationData.icsContent!, 'appel.ics')}
                   className="w-full py-3 bg-transparent border border-[var(--border-subtle)]/30 hover:border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-white font-medium rounded-lg transition-colors"
                 >
-                  Télécharger l'invitation .ics
+                  {t('booking.success.ics')}
                 </button>
               )}
               <button
                 onClick={onClose}
                 className="w-full py-3 bg-[#E08A3E] hover:bg-[#C97A35] text-white font-medium rounded-lg transition-colors"
               >
-                Fermer
+                {t('booking.success.close')}
               </button>
             </div>
           </div>

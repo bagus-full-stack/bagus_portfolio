@@ -3,6 +3,7 @@ import { ExternalLink, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Testimonial } from '../types';
 import DOMPurify from 'dompurify';
 import { useLocalizedField } from '../hooks/useLocalizedField';
+import { useTranslation } from '../hooks/useTranslation';
 import { supabase } from '../services/supabase.service';
 
 // Quotes longer than this are cut to 6 lines with a "read more" (about 6 lines in a 3-column card)
@@ -10,6 +11,7 @@ const LONG_QUOTE = 280;
 
 export function TestimonialsSection() {
   const { t } = useLocalizedField();
+  const { t: tr } = useTranslation();
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -165,7 +167,7 @@ export function TestimonialsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-accent-cyan hover:opacity-80 transition-opacity font-mono p-2 bg-accent-cyan/10 rounded-full"
-                            title="Profil LinkedIn"
+                            title={tr('testimonials.linkedin')}
                           >
                             <ExternalLink size={18} />
                           </a>
@@ -187,7 +189,7 @@ export function TestimonialsSection() {
                       className={`w-2.5 h-2.5 rounded-full transition-colors ${
                         currentIndex === i ? 'bg-[#E08A3E]' : 'bg-[var(--border-subtle)] hover:bg-[#E08A3E]/50'
                       }`}
-                      aria-label={`Aller au groupe de témoignages ${i + 1}`}
+                      aria-label={tr('testimonials.group', { n: i + 1 })}
                     />
                   ))}
                 </div>
@@ -196,7 +198,7 @@ export function TestimonialsSection() {
                   <button 
                     onClick={prevSlide}
                     disabled={currentIndex === 0}
-                    aria-label="Témoignage précédent"
+                    aria-label={tr('testimonials.prev')}
                     className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-text-primary hover:text-[#E08A3E] hover:border-[#E08A3E] transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-text-primary"
                   >
                     <ChevronLeft size={20} />
@@ -204,7 +206,7 @@ export function TestimonialsSection() {
                   <button 
                     onClick={nextSlide}
                     disabled={currentIndex >= testimonials.length - visibleCount}
-                    aria-label="Témoignage suivant"
+                    aria-label={tr('testimonials.next')}
                     className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-text-primary hover:text-[#E08A3E] hover:border-[#E08A3E] transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-text-primary"
                   >
                     <ChevronRight size={20} />
@@ -222,14 +224,14 @@ export function TestimonialsSection() {
           onClick={() => setOpenQuote(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="Témoignage complet"
+          aria-label={tr('testimonials.full')}
         >
           <div
             className="bg-bg-card border border-white/10 rounded-xl p-8 max-w-2xl w-full max-h-[85vh] overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex justify-end mb-2">
-              <button onClick={() => setOpenQuote(null)} aria-label="Fermer" className="text-text-muted hover:text-text-primary">
+              <button onClick={() => setOpenQuote(null)} aria-label={tr('common.close')} className="text-text-muted hover:text-text-primary">
                 <X size={20} />
               </button>
             </div>

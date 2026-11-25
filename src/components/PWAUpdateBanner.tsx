@@ -17,7 +17,7 @@ const PWAUpdateBanner = () => {
       <RefreshCw size={14} className="text-[#2DD4BF] shrink-0" />
       <p className="text-[var(--text-primary)] font-[Inter] text-sm">{t('pwa.update_available')}</p>
       <button onClick={() => updateServiceWorker(true)} className="px-3 py-1.5 bg-[#2DD4BF] text-[#0B0F14] rounded-lg font-[JetBrains_Mono] text-xs font-bold hover:bg-[#25B8A6] transition-colors whitespace-nowrap">{t('pwa.update_btn')}</button>
-      <button onClick={() => setNeedRefresh(false)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" aria-label="Ignorer">
+      <button onClick={() => setNeedRefresh(false)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors" aria-label={t('common.dismiss')}>
         <X size={12} />
       </button>
     </div>

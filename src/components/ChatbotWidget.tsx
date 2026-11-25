@@ -99,7 +99,7 @@ export function ChatbotWidget() {
     if (!trimmedText || loading) return;
 
     if (trimmedText.length > 500) {
-      alert("Votre message est trop long. Veuillez le limiter à 500 caractères.");
+      alert(t('chatbot.too_long'));
       return;
     }
 

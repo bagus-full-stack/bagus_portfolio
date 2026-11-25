@@ -86,7 +86,7 @@ export function ContactSection() {
             </div>
             
             <div className="pt-8 border-t border-white/5">
-              <h4 className="font-inter text-sm text-text-muted mb-4 uppercase tracking-wider">Réseaux</h4>
+              <h4 className="font-inter text-sm text-text-muted mb-4 uppercase tracking-wider">{t('contact.networks')}</h4>
               <div className="flex flex-col space-y-4">
                 {profile?.linkedin_url && (
                   <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="flex items-center text-text-muted hover:text-text-primary transition-colors font-inter text-sm">

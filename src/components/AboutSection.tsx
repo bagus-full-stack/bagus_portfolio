@@ -4,9 +4,11 @@ import { Profile, Experience, Project } from '../types';
 import { SupabaseService } from '../services/supabase.service';
 import { toast } from 'sonner';
 import { useLocalizedField } from '../hooks/useLocalizedField';
+import { useTranslation } from '../hooks/useTranslation';
 
 export function AboutSection() {
   const { t } = useLocalizedField();
+  const { t: tr } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -33,7 +35,7 @@ export function AboutSection() {
         if (mounted) {
           setError(true);
           setLoading(false);
-          toast.error("Erreur lors du chargement du profil");
+          toast.error(tr('about.toast_error'));
         }
       }
     }
@@ -52,7 +54,7 @@ export function AboutSection() {
     return (
       <section id="about" className="py-24 bg-bg-primary border-t border-white/5">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
-          <p className="text-text-muted text-sm italic">Impossible de charger les informations de profil pour le moment.</p>
+          <p className="text-text-muted text-sm italic">{tr('about.load_error')}</p>
         </div>
       </section>
     );
@@ -61,7 +63,7 @@ export function AboutSection() {
   return (
     <section id="about" className="py-24 bg-bg-card/30 border-t border-white/5">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
-        <h2 className="font-space text-3xl md:text-4xl font-bold text-text-primary mb-12">À Propos</h2>
+        <h2 className="font-space text-3xl md:text-4xl font-bold text-text-primary mb-12">{tr('about.title')}</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           {/* Photo Column */}
@@ -97,11 +99,11 @@ export function AboutSection() {
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-4 py-2">
                   <div className="flex flex-col">
                     <span className="font-mono text-2xl font-bold text-accent-cyan">{years}+</span>
-                    <span className="font-mono text-xs text-text-muted uppercase tracking-wider">ans d'expérience</span>
+                    <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{tr('about.years')}</span>
                   </div>
                   <div className="flex flex-col">
                     <span className="font-mono text-2xl font-bold text-accent-cyan">{deployed}+</span>
-                    <span className="font-mono text-xs text-text-muted uppercase tracking-wider">projets déployés</span>
+                    <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{tr('about.deployed')}</span>
                   </div>
                 </div>
 

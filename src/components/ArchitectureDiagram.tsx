@@ -57,11 +57,14 @@ const ArchitectureDiagram = ({ nodes, edges }: Props) => (
         const mx = (x1 + x2) / 2
         const my = (y1 + y2) / 2
 
+        // Arrêter le trait au bord du nœud cible (140×50), sinon le nœud masque la flèche
+        const t = Math.min(1, 70 / Math.abs(x2 - x1), 25 / Math.abs(y2 - y1))
+
         return (
           <g key={i}>
             <line
               x1={x1} y1={y1}
-              x2={x2} y2={y2}
+              x2={x2 - (x2 - x1) * t} y2={y2 - (y2 - y1) * t}
               stroke="#2DD4BF"
               strokeWidth="1.5"
               strokeDasharray="4 3"

@@ -7,6 +7,17 @@ import useSpeechToText from '../hooks/useSpeechToText';
 import { useTranslation } from '../hooks/useTranslation';
 import { useProfile } from '../hooks/useProfile';
 
+// Markdown minimal des réponses : gras, liens, puces. Rendu en éléments React, jamais en HTML brut
+function renderMarkdown(text: string): React.ReactNode[] {
+  const clean = text.replace(/^[ \t]*[*-][ \t]+/gm, '• ').replace(/^#{1,6}[ \t]+/gm, '');
+  return clean.split(/(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\((?:https?:|mailto:)[^)\s]+\))/g).map((part, i) => {
+    if (/^\*\*[^*\n]+\*\*$/.test(part)) return <strong key={i}>{renderMarkdown(part.slice(2, -2))}</strong>;
+    const link = part.match(/^\[([^\]\n]+)\]\(((?:https?:|mailto:)[^)\s]+)\)$/);
+    if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="underline break-all">{link[1]}</a>;
+    return part;
+  });
+}
+
 export function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [showPulse, setShowPulse] = useState(false);
@@ -247,7 +258,7 @@ export function ChatbotWidget() {
                         : 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-white/5 rounded-2xl rounded-tl-sm'
                     }`}
                   >
-                    {msg.content}
+                    {msg.role === 'assistant' ? <span className="whitespace-pre-wrap">{renderMarkdown(msg.content)}</span> : msg.content}
                   </div>
                   <span className="font-mono text-[10px] text-text-muted mt-1 px-1">
                     {new Date(msg.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}

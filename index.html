@@ -116,7 +116,9 @@
         }
       })()
     </script>
-    <script defer src="https://umami.assamibaga.com/script.js" data-website-id="dbec5f5f-32bd-4a71-84b3-5970c1086402" data-domains="assamibaga.com"></script>
+    <!-- Les pages /admin ne sont pas suivies -->
+  <script>window.umamiBeforeSend = (type, payload) => /^\/admin(\/|$)/.test(new URL(payload.url, location.origin).pathname) ? false : payload</script>
+  <script defer src="https://umami.assamibaga.com/script.js" data-before-send="umamiBeforeSend" data-website-id="dbec5f5f-32bd-4a71-84b3-5970c1086402" data-domains="assamibaga.com"></script>
   </head>
   <body>
     <div id="root">
